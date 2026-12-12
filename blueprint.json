@@ -1,0 +1,17 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": { "title": "Qinwan – Signature Heritage Residences", "description": "Qinwan Heritage WordPress theme: Home, Madinah and Contact pages.", "author": "iamsaifsaiful" },
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "siteOptions": { "blogname": "Qinwan", "blogdescription": "Signature Heritage Residences in Madinah" },
+  "steps": [
+    {
+      "step": "installTheme",
+      "themeData": { "resource": "git:directory", "url": "https://github.com/iamsaifsaiful/qinwan-theme", "ref": "main", "path": "qinwan" },
+      "options": { "activate": true }
+    },
+    { "step": "setSiteOptions", "options": { "permalink_structure": "/%postname%/" } },
+    { "step": "runPHP", "code": "<?php require_once '/wordpress/wp-load.php'; if ( function_exists( 'qw_install' ) ) { qw_install(); }" }
+  ]
+}
